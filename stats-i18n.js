@@ -28,7 +28,7 @@
     "Riepilogo periodico Telegram": "Regular Telegram recap",
     "Contattaci": "Contact us",
     "nessun trade": "no trades",
-    "{0}: ancora nessun trade. Per vedere i mesi precedenti cambia la data Dal.": "{0}: no trades yet. Change the From date to see earlier months.",
+    "{0}: ancora nessun trade. Per vedere i mesi precedenti premi Tutto.": "{0}: no trades yet. Press All time to see earlier months.",
     "Nessun trade nel periodo scelto. Cambia le date in alto.": "No trades in the selected period. Change the dates above.",
     "Cosa fa": "What it does",
     "Media vincenti $": "Average winner $",
@@ -46,6 +46,7 @@
     "aggiornato {0}": "updated {0}",
     "dall'inizio": "the beginning",
     "a oggi": "today",
+    "Tutto": "All time",
     "Micro": "Micros",
   });
   Object.assign(EN.srv, {
