@@ -27,7 +27,7 @@ function render() {
     [T`Giorni`, `${sessions.length || s.days} <span class="sub">${T`${s.days} con trade`}</span>`]].map(([a, b]) => `<div class="kpi"><span>${a}</span><b>${b}</b></div>`).join('');
   const bare = !trades.length && D.trades.length > 0;
   $('tKpis').hidden = bare; $('noTrades').hidden = !bare;
-  $('noTrades').textContent = from === monthStart() && !to ? T`${date(from.slice(0, 7))}: ancora nessun trade. Per vedere i mesi precedenti cambia la data Dal.` : T`Nessun trade nel periodo scelto. Cambia le date in alto.`;
+  $('noTrades').textContent = from === monthStart() && !to ? T`${date(from.slice(0, 7))}: ancora nessun trade. Per vedere i mesi precedenti premi Tutto.` : T`Nessun trade nel periodo scelto. Cambia le date in alto.`;
   const row = (g, name = date) => `<tr><td>${esc(name(g.key))}</td><td class="n">${g.trades}</td><td class="n">${usd(g.pnl)}</td><td class="n">${g.fees ? usd(-g.fees) : '-'}</td><td class="n">${g.wins} / ${g.trades}</td></tr>`;
   const tot = (gs) => gs.length ? `<tr class="tot"><td><b>${T`Totale`}</b></td><td class="n"><b>${sum(gs, 'trades')}</b></td><td class="n"><b>${usd(sum(gs, 'pnl'))}</b></td><td class="n"><b>${usd(-sum(gs, 'fees'))}</b></td><td class="n"><b>${sum(gs, 'wins')} / ${sum(gs, 'trades')}</b></td></tr>` : '';
   const none = `<tr><td class="mut" colspan="5">${T`nessun trade`}</td></tr>`;
@@ -54,14 +54,25 @@ async function load() {
   render();
 }
 $('fFrom').value = monthStart(); $('fTo').value = '';
+let kept = null;
+const labels = [];
+const changed = () => {
+  const now = [$('fFrom').value, $('fTo').value], all = !now[0] && !now[1];
+  if (!all) kept = now;
+  $('fAll').setAttribute('aria-pressed', String(all));
+  labels.forEach((show) => show());
+  if (D) render();
+};
+$('fAll').onclick = () => { const [from, to] = $('fAll').getAttribute('aria-pressed') === 'true' ? kept : ['', '']; $('fFrom').value = from; $('fTo').value = to; changed(); };
 for (const id of ['fFrom', 'fTo']) {
   const el = $(id), box = document.createElement('span'), label = document.createElement('span');
   const show = () => { label.textContent = el.value ? date(el.value) : id === 'fFrom' ? T`dall'inizio` : T`a oggi`; };
   box.className = 'dt'; label.className = 'dt-l'; label.setAttribute('aria-hidden', 'true');
-  el.replaceWith(box); box.append(el, label); show();
+  el.replaceWith(box); box.append(el, label); labels.push(show);
   el.onclick = () => { try { el.showPicker(); } catch {} };
   el.onkeydown = (e) => { if (/^(\d|Arrow|Backspace|Delete)/.test(e.key)) box.classList.add('typing'); };
   el.onblur = () => box.classList.remove('typing');
-  el.onchange = () => { show(); if (D) render(); };
+  el.onchange = changed;
 }
+changed();
 load(); setInterval(load, 60000);
