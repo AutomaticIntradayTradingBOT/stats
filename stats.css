@@ -17,9 +17,10 @@
 .nosig { display:block; font-size:12px; }
 .about { font-size:13px; }
 
-.links { position:sticky; bottom:0; z-index:9; display:flex; justify-content:center; gap:10px; border-top:1px solid var(--line);
+.links .long { display:none; }
+.links { position:sticky; bottom:0; z-index:9; display:flex; flex-wrap:wrap; justify-content:center; gap:8px; border-top:1px solid var(--line);
   padding:8px calc(12px + var(--sr)) calc(8px + var(--sb)) calc(12px + var(--sl)); background:rgba(15,17,21,.92); -webkit-backdrop-filter:saturate(1.4) blur(12px); backdrop-filter:saturate(1.4) blur(12px); }
-.links a { flex:1 1 auto; display:flex; align-items:center; justify-content:center; min-height:44px; padding:4px 10px; border:1px solid var(--ok); border-radius:10px; color:var(--ok); font-weight:550; line-height:1.25; text-align:center; text-decoration:none; }
+.links a { flex:1 1 auto; display:flex; align-items:center; justify-content:center; min-height:44px; padding:4px 10px; border:1px solid var(--ok); border-radius:10px; color:var(--ok); font-weight:550; white-space:nowrap; text-decoration:none; }
 body:has(.links) { padding-bottom:0; }
 
 .stack { display:grid; grid-template-columns: minmax(0, 1fr); gap:inherit; align-content:start; min-width:0; }
@@ -29,7 +30,8 @@ main table.cards #weeks td:first-child { white-space:normal; }
 @media (min-width: 768px) {
   main table.cards th, main table.cards td, main table.cards th.n, main table.cards td.n, main table.cards.dense td, main table.cards.dense td.n { text-align:center; }
   .kpis { grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); gap:10px; }
-  .links a { flex-grow:0; padding:4px 18px; }
+  .links { gap:10px; } .links a { flex-grow:0; padding:4px 18px; }
+  .links .long { display:inline; } .links .short { display:none; }
   .bar { grid-template-columns: 1fr; }
   .filters { display:flex; flex-wrap:wrap; align-items:center; gap:10px 14px; margin:0; }
   .filters label { display:flex; align-items:center; gap:6px; }
