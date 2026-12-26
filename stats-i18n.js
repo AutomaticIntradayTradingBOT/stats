@@ -25,6 +25,7 @@
     "Uscita": "Exit",
     "Motivo": "Reason",
     "Ricevi un riepilogo periodico su Telegram": "Get a regular recap on Telegram",
+    "Riepilogo periodico Telegram": "Regular Telegram recap",
     "Contattaci": "Contact us",
     "nessun trade": "no trades",
     "Cosa fa": "What it does",
