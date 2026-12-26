@@ -229,7 +229,7 @@ button.busy::before { content:''; display:inline-block; width:10px; height:10px;
 .tabs button[aria-selected=true] { background:var(--card2); color:var(--tx); box-shadow:0 0 0 1px var(--line); }
 .tabs button.dirty::after { content:''; display:inline-block; width:7px; height:7px; margin-left:5px; border-radius:50%; background:var(--warn); vertical-align:2px; }
 .set { display:flex; align-items:center; justify-content:space-between; gap:12px; min-height:52px; padding:4px 0; border-bottom:1px solid var(--line2); }
-.sets > :last-child { border-bottom:0; } .set[hidden] { display:none; }
+.sets > :last-child { border-bottom:0; } .set[hidden] { display:none; } .set:has(+ .set[hidden]:last-child) { border-bottom:0; }
 .set > .mut { white-space:nowrap; font-size:13px; } .set > .tip, .set > label { min-width:0; }
 .set.day { flex-direction:column; align-items:flex-start; gap:0; padding:4px 0 10px; } .set.day > .mut { padding-left:32px; } 
 .set-v { display:inline-flex; align-items:center; gap:8px; flex:none; } .set-v .u { min-width:44px; color:var(--mut); font-size:13px; }
@@ -242,7 +242,6 @@ h2 .tip, h3 .tip { text-transform:inherit; }
 
 body.locked main, body.locked .modal-box { opacity:.55; } body.locked .bar { z-index:60; } body.locked .menu { z-index:80; } body.locked .menu-back { z-index:70; }
 .plain { text-transform:none; letter-spacing:0; }
-.dim { opacity:0.45; }
 
 .actions > .tip { display:flex; min-width:0; }
 .actions > .tip > button:not(.tip-i) { flex:1 1 auto; min-width:0; }
