@@ -198,7 +198,7 @@ button.busy::before { content:''; display:inline-block; width:10px; height:10px;
 .name input { width:200px; max-width:100%; min-width:0; background:transparent; border:1px solid var(--line); text-align:inherit; padding:4px 8px; }
 .name input:hover, .name input:focus { background:var(--card); }
 .name input[data-dd] { width:110px; -moz-appearance:textfield; appearance:textfield; } .name input[data-dd]::-webkit-inner-spin-button { display:none; } .dd-left { font-size:12px; } .dd-left .mono { font-size:13px; white-space:nowrap; }
-.name.busy::after { content:''; flex:none; width:10px; height:10px; border:2px solid currentColor; border-top-color:transparent; border-radius:50%; animation:rbspin .8s linear infinite; }
+.name.busy::after, .set-v.busy::after { content:''; flex:none; width:10px; height:10px; border:2px solid currentColor; border-top-color:transparent; border-radius:50%; animation:rbspin .8s linear infinite; }
 .name select { width:200px; max-width:100%; min-width:0; padding:4px 8px; background:transparent; border:1px solid var(--line); text-overflow:ellipsis; }
 @media (min-width: 768px) { .name select { width:150px; font-size:14px; min-height:28px; } .name input[data-an] { width:150px; } .name { flex-wrap:nowrap; justify-content:flex-start; max-width:100%; } .name input { border-color:transparent; font-size:14px; min-height:28px; } .name input:hover, .name input:focus { border-color:var(--line); } }
 
@@ -232,7 +232,7 @@ button.busy::before { content:''; display:inline-block; width:10px; height:10px;
 .sets > :last-child { border-bottom:0; } .set[hidden] { display:none; } .set:has(+ .set[hidden]:last-child) { border-bottom:0; }
 .set > .mut { white-space:nowrap; font-size:13px; } .set > .tip, .set > label { min-width:0; }
 .set.day { flex-direction:column; align-items:flex-start; gap:0; padding:4px 0 10px; } .set.day > .mut { padding-left:32px; } 
-.set-v { display:inline-flex; align-items:center; gap:8px; flex:none; } .set-v .u { min-width:44px; color:var(--mut); font-size:13px; }
+.set-v { display:inline-flex; align-items:center; gap:8px; flex:none; } .set-v { position:relative; } .set-v.busy::after { position:absolute; right:0; } .name.pend input, .name.pend select, .plat .name.pend input[data-dd] { border-color:var(--warn); } .set-v .u { min-width:44px; color:var(--mut); font-size:13px; }
 .set-v input[type=number] { width:96px; } .set-v input[type=time] { width:auto; min-width:96px; color-scheme:dark; } .set-v input[type=checkbox] { margin-right:52px; }
 .set .tip-i, h2 .tip-i, #riskSec h3 .tip-i { display:inline-block; } 
 #cdList .tip-i, #cdRow .tip-i { display:none; } #cdRow input { flex:1 1 150px; min-width:0; color-scheme:dark; } #cdRow > button { flex:0 0 auto; } 
