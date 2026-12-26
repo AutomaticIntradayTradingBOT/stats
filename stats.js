@@ -1,4 +1,4 @@
-import { computeStats, filterTrades } from './compute.js?v=2b2da467f4';
+import { computeStats, filterTrades, monthStart } from './compute.js?v=4c0197dbed';
 window.uiPage?.(); // prima i testi fissi della pagina, nella lingua del browser (ui.js, inglese in stats-i18n.js)
 const T = window.T ?? ((s, ...v) => String.raw({ raw: s }, ...v)), LOC = window.uiLoc ?? 'it-IT';
 const $ = (id) => document.getElementById(id);
@@ -8,7 +8,9 @@ const num = (x, d = 2) => x == null ? '-' : x.toLocaleString(LOC, { maximumFract
 const nyFmt = (iso, o) => { const p = new Intl.DateTimeFormat('en-US', { timeZone: 'America/New_York', hour12: false, timeZoneName: 'short', ...o }).formatToParts(new Date(iso)); const g = (k) => (p.find((x) => x.type === k) || {}).value || ''; const z = g('timeZoneName').replace(/^GMT-5$/, 'EST').replace(/^GMT-4$/, 'EDT'); return { g, z, h: g('hour').replace(/^24$/, '00') }; };
 const MONTHS = ['Gennaio', 'Febbraio', 'Marzo', 'Aprile', 'Maggio', 'Giugno', 'Luglio', 'Agosto', 'Settembre', 'Ottobre', 'Novembre', 'Dicembre'];
 const date = (k) => { const [y, m, d] = String(k).split('-'); if (LOC === 'en-US' && MONTHS[m - 1]) return window.uiDate(k); return MONTHS[m - 1] ? `${d ? `${Number(d)} ` : ''}${MONTHS[m - 1]} ${y}` : String(k); };
-const week = (k) => { const d = new Date(`${k}T12:00:00Z`); d.setUTCDate(d.getUTCDate() + 4); const e = d.toISOString().slice(0, 10), a = date(k).split(' '); if (LOC === 'en-US') return `${k.slice(0, 4) === e.slice(0, 4) ? a.slice(0, 2).join(' ').replace(',', '') : date(k)} – ${k.slice(0, 7) === e.slice(0, 7) ? date(e).replace(/^\w+ /, '') : date(e)}`; return `${a.slice(0, k.slice(0, 7) === e.slice(0, 7) ? 1 : k.slice(0, 4) === e.slice(0, 4) ? 2 : 3).join(' ')} – ${date(e)}`; };
+const friday = (k) => { const d = new Date(`${k}T12:00:00Z`); d.setUTCDate(d.getUTCDate() + 4); return d.toISOString().slice(0, 10); };
+const range = (k, e) => { if (k === e) return date(k); const a = date(k).split(' '); if (LOC === 'en-US') return `${k.slice(0, 4) === e.slice(0, 4) ? a.slice(0, 2).join(' ').replace(',', '') : date(k)} – ${k.slice(0, 7) === e.slice(0, 7) ? date(e).replace(/^\w+ /, '') : date(e)}`; return `${a.slice(0, k.slice(0, 7) === e.slice(0, 7) ? 1 : k.slice(0, 4) === e.slice(0, 4) ? 2 : 3).join(' ')} – ${date(e)}`; };
+const week = (k) => range(k, friday(k));
 const ny = (iso) => { if (!iso) return '-'; const { g, z, h } = nyFmt(iso, { day: '2-digit', month: '2-digit', year: 'numeric', hour: '2-digit', minute: '2-digit' }); return `${date(`${g('year')}-${g('month')}-${g('day')}`)} ${h}:${g('minute')} ${z}`; };
 const sum = (xs, k) => Math.round(xs.reduce((s, x) => s + (x[k] ?? 0), 0) * 100) / 100;
 let D = null;
@@ -23,6 +25,9 @@ function render() {
     [T`Migliore $`, s.best ? `${usd(s.best.pnl)} <span class="sub">${esc(date(s.best.day))}</span>` : '-'], [T`Peggiore $`, s.worst ? `${usd(s.worst.pnl)} <span class="sub">${esc(date(s.worst.day))}</span>` : '-'],
     ['Max drawdown $', s.maxDrawdown ? usd(-s.maxDrawdown) : '0'], [T`Giorni vincenti`, `${s.winningDays} / ${s.days}`],
     [T`Giorni`, `${sessions.length || s.days} <span class="sub">${T`${s.days} con trade`}</span>`]].map(([a, b]) => `<div class="kpi"><span>${a}</span><b>${b}</b></div>`).join('');
+  const bare = !trades.length && D.trades.length > 0;
+  $('tKpis').hidden = bare; $('noTrades').hidden = !bare;
+  $('noTrades').textContent = from === monthStart() && !to ? T`${date(from.slice(0, 7))}: ancora nessun trade. Per vedere i mesi precedenti cambia la data Dal.` : T`Nessun trade nel periodo scelto. Cambia le date in alto.`;
   const row = (g, name = date) => `<tr><td>${esc(name(g.key))}</td><td class="n">${g.trades}</td><td class="n">${usd(g.pnl)}</td><td class="n">${g.fees ? usd(-g.fees) : '-'}</td><td class="n">${g.wins} / ${g.trades}</td></tr>`;
   const tot = (gs) => gs.length ? `<tr class="tot"><td><b>${T`Totale`}</b></td><td class="n"><b>${sum(gs, 'trades')}</b></td><td class="n"><b>${usd(sum(gs, 'pnl'))}</b></td><td class="n"><b>${usd(-sum(gs, 'fees'))}</b></td><td class="n"><b>${sum(gs, 'wins')} / ${sum(gs, 'trades')}</b></td></tr>` : '';
   const none = `<tr><td class="mut" colspan="5">${T`nessun trade`}</td></tr>`;
@@ -32,7 +37,8 @@ function render() {
   const empty = (k) => `<tr class="mut"><td>${esc(date(k))}${sess.get(k)?.signals === false ? ` <span class="warn nosig">${T`nessun segnale ricevuto`}</span>` : ''}</td><td class="n">0</td><td class="n">${usd(0).replace(/<[^>]+>/g, '')}</td><td class="n">-</td><td class="n">-</td></tr>`;
   $('daysNote').textContent = keys.length ? T`${keys.length} giorni di sessione, ${s.byDay.length} con trade` : '';
   $('days').innerHTML = (keys.slice().reverse().map((k) => byKey.has(k) ? row(byKey.get(k)) : empty(k)).join('') + (s.byDay.length ? tot(s.byDay) : '')) || none;
-  $('weeks').innerHTML = (s.byWeek.slice().reverse().map((g) => row(g, week)).join('') + tot(s.byWeek)) || none;
+  const cut = (k) => { const a = from > k ? from : k, e = to && to < friday(k) ? to : friday(k); return a <= e ? range(a, e) : week(k); };
+  $('weeks').innerHTML = (s.byWeek.slice().reverse().map((g) => row(g, cut)).join('') + tot(s.byWeek)) || none;
   $('months').innerHTML = (s.byMonth.slice().reverse().map((g) => row(g)).join('') + tot(s.byMonth)) || none;
   const sg = (x) => x == null ? '-' : `<span class="${x > 0 ? 'pos' : x < 0 ? 'neg' : ''}">${x > 0 ? '+' : ''}${num(x)}</span>`;
   $('tTrades').innerHTML = trades.slice().reverse().map((t) => `<tr><td>${ny(t.openedAt)}</td><td>${ny(t.closedAt)}</td><td>${esc(t.side)}</td><td>${esc(t.contract)}</td><td class="n">${t.micro}${t.adds ? ` <span class="sub mut">${T`(${t.adds} agg.)`}</span>` : ''}</td><td class="n">${num(t.entry)}</td><td class="n">${num(t.exit)}</td><td>${esc(window.uiS?.(t.reason) ?? t.reason)}</td><td class="n">${sg(t.points)}</td><td class="n">${sg(t.r)}</td><td class="n">${usd(t.pnl)}</td></tr>`).join('') || `<tr><td class="mut" colspan="11">${T`nessun trade`}</td></tr>`;
@@ -43,9 +49,11 @@ async function load() {
     D = await r.json();
   } catch { $('updated').textContent = T`dati non disponibili`; return; }
   $('updated').textContent = T`aggiornato ${ny(D.generatedAt)}`;
-  $('fTo').max = D.today; $('fFrom').max = D.today;
+  const last = D.today > monthStart() ? D.today : monthStart(); // dati fermi al mese prima: il primo del mese resta una data valida
+  $('fTo').max = last; $('fFrom').max = last;
   render();
 }
+$('fFrom').value = monthStart(); $('fTo').value = '';
 for (const id of ['fFrom', 'fTo']) {
   const el = $(id), box = document.createElement('span'), label = document.createElement('span');
   const show = () => { label.textContent = el.value ? date(el.value) : id === 'fFrom' ? T`dall'inizio` : T`a oggi`; };
