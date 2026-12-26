@@ -1,5 +1,6 @@
 const round2 = (x) => Math.round(x * 100) / 100;
 export const weekStart = (day) => { const d = new Date(`${day}T12:00:00Z`); d.setUTCDate(d.getUTCDate() - ((d.getUTCDay() + 6) % 7)); return d.toISOString().slice(0, 10); };
+export const monthStart = (now = Date.now()) => `${new Date(now).toLocaleDateString('en-CA', { timeZone: 'America/New_York' }).slice(0, 7)}-01`;
 function group(list, key) {
   const m = new Map();
   for (const r of list) {
