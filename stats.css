@@ -1,0 +1,38 @@
+
+.kpis { display:grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap:8px; }
+.kpi { border:1px solid var(--line2); background:var(--card2); border-radius:10px; padding:8px 10px; }
+.kpi b { display:block; font-size:18px; font-weight:600; margin-top:2px; font-variant-numeric: tabular-nums; }
+.kpi > span { color:var(--mut); font-size:12px; }
+.kpi b .sub { display:block; color:var(--mut); font-size:12px; font-weight:400; margin-top:2px; }
+.filters { display:grid; grid-template-columns: repeat(auto-fit, minmax(146px, 1fr)); gap:8px 10px; margin-top:8px; }
+.filters label { display:grid; grid-template-columns: minmax(0, 1fr); gap:4px; color:var(--mut); font-size:13px; min-height:0; min-width:0; }
+
+.dt { position:relative; display:block; min-width:0; }
+.dt input[type=date] { display:block; width:100%; min-width:0; max-width:100%; margin:0; -webkit-appearance:none; appearance:none; }
+.dt input::-webkit-calendar-picker-indicator { opacity:0; } 
+.dt:not(.typing) input::-webkit-datetime-edit { opacity:0; }
+.dt:not(.typing) input::-webkit-date-and-time-value { opacity:0; }
+.dt-l { position:absolute; left:10px; top:0; bottom:0; display:flex; align-items:center; color:var(--tx); font-size:15px; pointer-events:none; white-space:nowrap; }
+.dt.typing .dt-l { display:none; }
+.nosig { display:block; font-size:12px; }
+.about { font-size:13px; }
+
+.links { position:sticky; bottom:0; z-index:9; display:flex; justify-content:center; gap:10px; border-top:1px solid var(--line);
+  padding:8px calc(12px + var(--sr)) calc(8px + var(--sb)) calc(12px + var(--sl)); background:rgba(15,17,21,.92); -webkit-backdrop-filter:saturate(1.4) blur(12px); backdrop-filter:saturate(1.4) blur(12px); }
+.links a { flex:1 1 auto; display:flex; align-items:center; justify-content:center; min-height:44px; padding:4px 10px; border:1px solid var(--ok); border-radius:10px; color:var(--ok); font-weight:550; line-height:1.25; text-align:center; text-decoration:none; }
+body:has(.links) { padding-bottom:0; }
+
+.stack { display:grid; grid-template-columns: minmax(0, 1fr); gap:inherit; align-content:start; min-width:0; }
+main table.cards #weeks td:first-child { white-space:normal; }
+
+@media (min-width: 768px) and (max-width: 1100px) { main > section, main > .stack { grid-column:1 / -1; } }
+@media (min-width: 768px) {
+  main table.cards th, main table.cards td, main table.cards th.n, main table.cards td.n, main table.cards.dense td, main table.cards.dense td.n { text-align:center; }
+  .kpis { grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); gap:10px; }
+  .links a { flex-grow:0; padding:4px 18px; }
+  .bar { grid-template-columns: 1fr; }
+  .filters { display:flex; flex-wrap:wrap; align-items:center; gap:10px 14px; margin:0; }
+  .filters label { display:flex; align-items:center; gap:6px; }
+  .dt { display:inline-block; min-width:172px; } .dt-l { font-size:inherit; } .dt input::-webkit-calendar-picker-indicator { opacity:1; }
+  td, th { white-space:nowrap; }
+}
