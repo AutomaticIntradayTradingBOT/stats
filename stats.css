@@ -22,11 +22,9 @@
   padding:8px calc(12px + var(--sr)) calc(8px + var(--sb)) calc(12px + var(--sl)); background:rgba(15,17,21,.92); -webkit-backdrop-filter:saturate(1.4) blur(12px); backdrop-filter:saturate(1.4) blur(12px); }
 .links a { flex:1 1 auto; display:flex; align-items:center; justify-content:center; min-height:44px; padding:4px 10px; border:1px solid var(--ok); border-radius:10px; color:var(--ok); font-weight:550; white-space:nowrap; text-decoration:none; }
 body:has(.links) { padding-bottom:0; }
-
-.stack { display:grid; grid-template-columns: minmax(0, 1fr); gap:inherit; align-content:start; min-width:0; }
 main table.cards #weeks td:first-child { white-space:normal; }
 
-@media (min-width: 768px) and (max-width: 1100px) { main > section, main > .stack { grid-column:1 / -1; } }
+@media (min-width: 768px) and (max-width: 1100px) { main > section { grid-column:1 / -1; } }
 @media (min-width: 768px) {
   main table.cards th, main table.cards td, main table.cards th.n, main table.cards td.n, main table.cards.dense td, main table.cards.dense td.n { text-align:center; }
   .kpis { grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); gap:10px; }
