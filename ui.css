@@ -39,7 +39,7 @@ p { margin:8px 0; }
 .dot.on { background:var(--ok); } .dot.off { background:var(--err); }
 
 
-button, select, input[type=number], input[type=date], input[type=text], input[type=password] {
+button, select, input[type=number], input[type=date], input[type=text], input[type=password], input[type=time] {
   font:inherit; font-size:16px; min-height:44px; padding:10px 14px; border-radius:10px; border:1px solid var(--line); background:var(--card2); color:var(--tx); }
 button { cursor:pointer; font-weight:550; touch-action:manipulation; }
 button:active { transform:scale(.98); }
@@ -134,7 +134,7 @@ table.stack td:first-child { color:var(--mut); }
   .bar { grid-template-columns: auto 1fr auto; align-items:center; padding-left:calc(20px + var(--sl)); padding-right:calc(20px + var(--sr)); }
   .actions { display:flex; gap:8px; }
   .bar-sub { justify-content:flex-start; }
-  button, select, input[type=number], input[type=date] { font-size:14px; min-height:36px; padding:6px 14px; border-radius:8px; }
+  button, select, input[type=number], input[type=date], input[type=time] { font-size:14px; min-height:36px; padding:6px 14px; border-radius:8px; }
   input[type=checkbox] { width:16px; height:16px; }
   label { min-height:0; }
   .row > button, #pushSec .row > button:not(.tip-i), #pRows .row > button:not(.tip-i) { flex:0 0 auto; }
@@ -218,8 +218,26 @@ button.busy::before { content:''; display:inline-block; width:10px; height:10px;
 .tight { margin:0 0 6px; }
 .gap-top { margin-top:12px; }
 
-#riskSec h3 { margin-bottom:12px; } #riskSec h3.gap-top { margin-top:28px; padding-top:22px; border-top:1px solid var(--line); }
-#riskSec .row + .mut { margin-top:10px; } #riskSec .row.gap-top { margin-top:28px; } #riskSec .two span { display:inline-block; min-width:90px; } 
+#riskSec h3 { margin-bottom:12px; } #riskSec { display:flex; flex-direction:column; } .rk-acc { margin-top:28px; padding-top:22px; border-top:1px solid var(--line); }
+
+.rk-acc { order:1; } #riskSec .save { order:2; }
+@media (min-width: 768px) { .rk-acc { order:0; margin-top:0; padding-top:0; border-top:0; } .rk-all { order:1; margin-top:28px; padding-top:22px; border-top:1px solid var(--line); } }
+
+.tabp { display:contents; } .tabp[hidden] { display:none; }
+.tabs { display:flex; gap:4px; padding:4px; border:1px solid var(--line); border-radius:12px; background:var(--card); min-width:0; }
+.tabs button { flex:1 1 auto; min-width:0; padding:8px 6px; font-size:15px; border:0; background:none; color:var(--mut); }
+.tabs button[aria-selected=true] { background:var(--card2); color:var(--tx); box-shadow:0 0 0 1px var(--line); }
+.tabs button.dirty::after { content:''; display:inline-block; width:7px; height:7px; margin-left:5px; border-radius:50%; background:var(--warn); vertical-align:2px; }
+.set { display:flex; align-items:center; justify-content:space-between; gap:12px; min-height:52px; padding:4px 0; border-bottom:1px solid var(--line2); }
+.sets > :last-child { border-bottom:0; } .set[hidden] { display:none; }
+.set > .mut { white-space:nowrap; font-size:13px; } .set > .tip, .set > label { min-width:0; }
+.set.day { flex-direction:column; align-items:flex-start; gap:0; padding:4px 0 10px; } .set.day > .mut { padding-left:32px; } 
+.set-v { display:inline-flex; align-items:center; gap:8px; flex:none; } .set-v .u { min-width:44px; color:var(--mut); font-size:13px; }
+.set-v input[type=number] { width:96px; } .set-v input[type=time] { width:auto; min-width:96px; color-scheme:dark; } .set-v input[type=checkbox] { margin-right:52px; }
+.set .tip-i, h2 .tip-i, #riskSec h3 .tip-i { display:inline-block; } 
+h2 .tip, h3 .tip { text-transform:inherit; }
+.row.save { position:sticky; bottom:0; z-index:2; margin:10px 0 0; padding:10px 0; background:var(--card); }  .gap-top2 { margin-top:28px; }
+@media (min-width: 768px) { .tabs { grid-column:1 / -1; justify-self:start; } .tabs button { padding:6px 18px; font-size:14px; } .sets { max-width:560px; } .set { min-height:44px; } .set.day { flex-direction:row; align-items:center; gap:12px; padding:4px 0; } .set.day > .mut { padding-left:0; } }
 
 body.locked main, body.locked .modal-box { opacity:.55; } body.locked .bar { z-index:60; } body.locked .menu { z-index:80; } body.locked .menu-back { z-index:70; }
 .plain { text-transform:none; letter-spacing:0; }
