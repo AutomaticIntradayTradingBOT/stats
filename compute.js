@@ -11,6 +11,11 @@ function group(list, key) {
   }
   return [...m.values()].sort((a, b) => a.key.localeCompare(b.key));
 }
+export function withHistory(data, history) {
+  if (!history) return data;
+  const old = history.trades.map((r) => Object.fromEntries(history.fields.map((f, i) => [f, r[i]]))).filter((t) => t.day <= history.to);
+  return { ...data, days: [...history.days.filter((d) => d <= history.to).map((day) => ({ day, signals: true })), ...data.days.filter((d) => d.day > history.to)], trades: [...old, ...data.trades.filter((t) => t.day > history.to)] };
+}
 export function filterTrades(trades, { from = '', to = '' } = {}) {
   return trades.filter((r) => (!from || r.day >= from) && (!to || r.day <= to));
 }
