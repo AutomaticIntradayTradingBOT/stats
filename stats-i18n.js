@@ -48,6 +48,11 @@
     "a oggi": "today",
     "Tutto": "All time",
     "Micro": "Micros",
+    "in parte Backtest": "partly Backtest",
+    "Mostra tutto ({0} righe)": "Show all ({0} rows)",
+    "{0} trade, {1} $": "{0} trades, {1} $",
+    "Simulazione sui prezzi passati, fino al {0}: {1}.": "Simulation on past prices, until {0}: {1}.",
+    "Dal {0}: {1}.": "From {0}: {1}.",
   });
   Object.assign(EN.srv, {
     "fine sessione (16:00 NY)": "end of session (16:00 NY)",
