@@ -366,6 +366,7 @@ table.cards tr.grp td { border:0; padding:0 4px; min-height:0; font-weight:650; 
 .kind-why { font-size:12px; } .kind-hint { color:#f2cc60; } .dd-start { margin-top:4px; }
 @media (min-width: 768px) { .plat .name select[data-at] { width:104px; } }
 .size-n { font-size:12px; }
+#ddwList label { display:block; } 
 
 table.cards tr.dd-out { background:rgba(210,153,34,.2); border-color:var(--warn); box-shadow:inset 3px 0 0 var(--warn); }
 @media (min-width: 768px) { table.risk input[data-rk^=pct] { max-width:84px; } }
