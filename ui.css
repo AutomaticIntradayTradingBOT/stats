@@ -231,7 +231,7 @@ button.busy::before { content:''; display:inline-block; width:10px; height:10px;
 .set { display:flex; align-items:center; justify-content:space-between; gap:12px; min-height:52px; padding:4px 0; border-bottom:1px solid var(--line2); }
 .sets > :last-child { border-bottom:0; } .set[hidden] { display:none; } .set:has(+ .set[hidden]:last-child) { border-bottom:0; }
 .set > .mut { white-space:nowrap; font-size:13px; } .set > .tip, .set > label { min-width:0; }
-.set.day { flex-direction:column; align-items:flex-start; gap:0; padding:4px 0 10px; } .set.day > .mut { padding-left:32px; } 
+.set.day { flex-direction:column; align-items:flex-start; gap:0; padding:4px 0 10px; } .set.day > .mut { padding-left:32px; white-space:normal; } 
 .set-v { display:inline-flex; align-items:center; gap:8px; flex:none; } .set-v { position:relative; } .set-v.busy::after { position:absolute; right:0; } .name.pend input, .name.pend select, .plat .name.pend input[data-dd] { border-color:var(--warn); } .set-v .u { min-width:44px; color:var(--mut); font-size:13px; }
 .set-v input[type=number] { width:96px; } .set-v input[type=time] { width:auto; min-width:96px; color-scheme:dark; } .set-v input[type=checkbox] { margin-right:52px; }
 .set .tip-i, h2 .tip-i, #riskSec h3 .tip-i { display:inline-block; } 
