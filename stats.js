@@ -72,8 +72,8 @@ async function load() {
   $('fTo').max = last; $('fFrom').max = last;
   render();
 }
-$('fFrom').value = document.documentElement.dataset.start === 'month' ? monthStart() : ''; $('fTo').value = '';
-let kept = [monthStart(), ''];
+$('fFrom').value = document.documentElement.dataset.start ?? ''; $('fTo').value = '';
+let kept = [$('fFrom').value || monthStart(), ''];
 const labels = [];
 const changed = () => {
   const now = [$('fFrom').value, $('fTo').value], all = !now[0] && !now[1];
