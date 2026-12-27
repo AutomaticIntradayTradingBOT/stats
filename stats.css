@@ -21,6 +21,9 @@
 .nosig { display:block; font-size:12px; }
 .about { font-size:13px; }
 
+.bt { display:inline-block; font-size:11px; line-height:1.5; padding:0 6px; border:1px solid var(--warn); border-radius:6px; color:var(--warn); white-space:nowrap; }
+#btNote { margin:0 0 10px; } .more { margin-top:10px; }
+
 .links .long { display:none; }
 .links { position:sticky; bottom:0; z-index:9; display:flex; flex-wrap:wrap; justify-content:center; gap:8px; border-top:1px solid var(--line);
   padding:8px calc(12px + var(--sr)) calc(8px + var(--sb)) calc(12px + var(--sl)); background:rgba(15,17,21,.92); -webkit-backdrop-filter:saturate(1.4) blur(12px); backdrop-filter:saturate(1.4) blur(12px); }
