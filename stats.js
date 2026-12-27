@@ -15,7 +15,7 @@ const week = (k) => range(k, friday(k));
 const ny = (iso) => { if (!iso) return '-'; const { g, z, h } = nyFmt(iso); return `${date(`${g('year')}-${g('month')}-${g('day')}`)} ${h}:${g('minute')} ${z}`; };
 const sum = (xs, k) => Math.round(xs.reduce((s, x) => s + (x[k] ?? 0), 0) * 100) / 100;
 let D = null, H = null, raw = '';
-const tag = (a, b = a) => { const from = $('fFrom').value > a ? $('fFrom').value : a; return !H || from > H.to ? '' : ` <span class="bt">${b <= H.to ? 'Backtest' : T`in parte Backtest`}</span>`; };
+const tag = (a, b = a) => { const from = $('fFrom').value > a ? $('fFrom').value : a; return !H || from > H.to ? '' : ` <span class="bt">${b <= H.to ? T`Backtest` : T`in parte Backtest`}</span>`; };
 const LONG = { weeks: 26, days: 60, tTrades: 100 }, opened = new Set();
 const fill = (id, rows, end, none) => {
   const cut = !opened.has(id) && rows.length > LONG[id], more = $(`${id}More`);
@@ -31,7 +31,7 @@ function render() {
   const past = H ? trades.filter((t) => t.day <= H.to) : [], live = trades.slice(past.length);
   const part = (xs) => T`${num(xs.length, 0)} trade, ${usd(sum(xs, 'pnl'))} $`;
   $('btNote').hidden = !past.length;
-  $('btNote').innerHTML = past.length ? `<span class="bt">Backtest</span> ${T`Simulazione sui prezzi passati, fino al ${date(to && to < H.to ? to : H.to)}: ${part(past)}.`}${live.length ? ` ${T`Dal ${date(from > H.next ? from : H.next)}: ${part(live)}.`}` : ''}` : '';
+  $('btNote').innerHTML = past.length ? `<span class="bt">${T`Backtest`}</span> ${T`Simulazione sui prezzi passati, fino al ${date(to && to < H.to ? to : H.to)}: ${part(past)}.`}${live.length ? ` ${T`Dal ${date(from > H.next ? from : H.next)}: ${part(live)}.`}` : ''}` : '';
   $('tKpis').innerHTML = [[T`Trade`, num(s.trades, 0)], [T`P&L netto $`, usd(s.netPnl)], [T`Commissioni $`, s.fees ? usd(-s.fees) : '-'],
     ['Win rate', s.winRate == null ? '-' : num(s.winRate, 1) + '%'], ['Profit factor', s.profitFactor == null ? '-' : num(s.profitFactor)],
     [T`Media vincenti $`, usd(s.avgWin)], [T`Media perdenti $`, usd(s.avgLoss)],
