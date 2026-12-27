@@ -54,6 +54,7 @@
     "Simulazione sui prezzi passati, fino al {0}: {1}.": "Simulation on past prices, until {0}: {1}.",
     "Dal {0}: {1}.": "From {0}: {1}.",
   });
+  EN.same.push("Backtest"); // uguale nelle due lingue
   Object.assign(EN.srv, {
     "fine sessione (16:00 NY)": "end of session (16:00 NY)",
     "fine sessione (13:00 NY)": "end of session (13:00 NY)",
