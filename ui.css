@@ -260,7 +260,7 @@ body.locked main, body.locked .modal-box { opacity:.55; } body.locked .bar { z-i
 .modal-box fieldset label { display:flex; align-items:center; }
 #nMsg:empty { display:none; }
 @media (min-width: 768px) { .modal-box fieldset label { min-height:30px; } }
-.ngrp { display:grid; gap:4px; min-width:0; } .non { display:flex; flex-wrap:wrap; gap:4px; margin:0; padding:0; list-style:none; } #sRows .non .badge-env { color:var(--tx); white-space:normal; }
+.ngrp { display:grid; gap:4px; min-width:0; } .non { display:flex; flex-wrap:wrap; gap:4px; margin:0; padding:0; list-style:none; } #sRows .non .badge-env, #pRows .non .badge-env { color:var(--tx); white-space:normal; }
 
 #sRows .acts > div { flex-wrap:wrap; } #sRows .acts button:not(.tip-i) { flex-basis:calc(100% - 60px); }
 
