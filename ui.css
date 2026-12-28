@@ -381,8 +381,8 @@ table.cards tr.dd-out { background:rgba(210,153,34,.2); border-color:var(--warn)
 .pr-ok { color:#7ee787; border-color:#3fb950; } .pr-warn { color:#e3b341; border-color:#9e6a03; }
 #prM { margin-top:12px; }
 
-table.risk td.rk-off { display:none; }
-@media (min-width: 768px) { table.risk td.rk-off { display:table-cell; } table.risk td.rk-off > * { visibility:hidden; } table.risk select { max-width:220px; } }
-table.risk select { width:216px; } @media (min-width: 768px) { table.risk select { width:100%; min-width:176px; } }
+table.risk td.rk-off, table.risk .never { display:none; }
+@media (min-width: 768px) { table.risk td.rk-off { display:table-cell; } table.risk td.rk-off > :not(.never) { visibility:hidden; } table.risk td.rk-off:has(.never) > select { display:none; } table.risk td.rk-off > .never { display:inline; } table.risk select { max-width:220px; } }
+table.risk select { width:216px; } @media (min-width: 768px) { table.risk select { width:100%; min-width:176px; } table.risk [data-rk="adds"] { min-width:72px; } }
 
 html.tr body { visibility:hidden; }
