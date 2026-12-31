@@ -179,9 +179,8 @@ table.stack td:first-child { color:var(--mut); }
 }
 
 table.risk input, table.risk select { width:130px; }
-table.risk td { vertical-align:middle; } table.risk td.go::before { content:none; } #bRiskAll { white-space:nowrap; padding-left:10px; padding-right:10px; }
-@media (min-width: 768px) { table.risk input, table.risk select { width:100%; max-width:130px; } table.risk select { min-width:116px; padding-left:8px; padding-right:4px; } table.cards.risk td:last-child, .plat table.cards td:last-child { border-bottom:1px solid var(--line); } }
-@media (min-width: 768px) and (max-width: 1100px) { table.risk input { padding-left:5px; padding-right:2px; } table.risk th, table.risk td { padding-left:3px; padding-right:3px; } }
+table.risk td.go::before { content:none; } #bRiskAll { white-space:nowrap; padding-left:10px; padding-right:10px; }
+@media (min-width: 768px) { table.risk select { padding-left:8px; padding-right:4px; } table.cards.risk td:last-child, .plat table.cards td:last-child { border-bottom:1px solid var(--line); } }
 @media (min-width: 1200px) { main { max-width:1400px; margin:0 auto; } }
 
 @media (max-width: 640px) { .bar-top { flex-wrap:wrap; row-gap:4px; } }
@@ -373,7 +372,6 @@ table.cards tr.grp td { border:0; padding:0 4px; min-height:0; font-weight:650; 
 #ddwList label { display:block; } 
 
 table.cards tr.dd-out { background:rgba(210,153,34,.2); border-color:var(--warn); box-shadow:inset 3px 0 0 var(--warn); }
-@media (min-width: 768px) { table.risk input[data-rk^=pct] { max-width:84px; } }
 
 .tv-opt { width:100%; } .tv-opt td:first-child { overflow-wrap:anywhere; } .tv-opt td + td, .tv-opt th + th { width:1%; min-width:104px; white-space:nowrap; }
 .tv-opt tr.grp td { font-weight:650; background:var(--card2); box-shadow:inset 3px 0 0 var(--acc, #4ea1ff); padding:7px 8px; }
@@ -387,13 +385,23 @@ table.cards tr.dd-out { background:rgba(210,153,34,.2); border-color:var(--warn)
 
 .rk-off { display:none; }
 
-table.risk td.rk-k::before { content:none; } table.risk td.rk-k { text-align:left; }
-.rk-f { display:flex; align-items:center; justify-content:space-between; gap:10px; padding:5px 0; } .rk-f.rk-off { display:none; }
-.rk-f { flex-wrap:wrap; row-gap:2px; } .rk-f > span:first-child { flex:1; } .rk-f .size-n { flex:0 0 100%; text-align:right; } .rk-f .set-v { flex:none; }
+table.risk td.rk-k::before { content:none; } table.risk td.rk-k { text-align:left; } table.risk select { width:226px; }
+.rk-f { display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:2px 10px; padding:5px 0; } .rk-f.rk-off { display:none; }
+.rk-f > span:first-child { flex:1; } .rk-f .size-n { flex:0 0 100%; text-align:right; } .rk-u { display:none; }
 table.risk .rk-f select { width:auto; min-width:72px; }
-@media (min-width: 768px) { table.risk .rk-f { padding:2px 0; font-size:13px; } table.risk .rk-f input { width:84px; } }
-table.risk select { width:226px; } @media (min-width: 768px) { table.risk select { width:100%; max-width:200px; min-width:186px; } table.risk .rk-f .size-n { text-align:left; } table.risk td > input::placeholder { font-size:12px; } table.risk td > input { padding-left:8px; padding-right:2px; } }
-@media (min-width: 768px) and (max-width: 1100px) { .rk-acc { overflow-x:auto; } }
-@media (min-width: 768px) and (max-width: 1300px) { table.risk th, table.risk td { padding-left:4px; padding-right:4px; } }
+@media (min-width: 768px) {
+  .risk { --lab:20px; } table.risk td { vertical-align:top; padding-top:calc(10px + var(--lab)); padding-bottom:12px; } table.risk td.rk-k { padding-top:10px; }
+  table.risk td:first-child { padding-top:calc(18px + var(--lab)); min-width:104px; } table.risk td[colspan] { padding-top:10px; } table.risk th { vertical-align:bottom; }
+  table.risk select { width:166px; min-width:0; max-width:none; } table.risk td > input { width:76px; padding-left:10px; padding-right:4px; } table.risk td > input::placeholder { font-size:12px; }
+  table.risk td > .size-n { max-width:176px; } table.risk td > input ~ .size-n { max-width:90px; }
+  .rk-fs { display:flex; flex-wrap:wrap; gap:8px 14px; } table.risk .rk-f { display:block; padding:0; } table.risk .rk-f.rk-off { display:none; } .rk-u { display:inline; }
+  table.risk .rk-f > span:first-child { display:block; height:var(--lab); font-size:12px; line-height:16px; color:var(--mut); white-space:nowrap; }
+  table.risk .rk-f .set-v { display:block; } table.risk .rk-f .u { display:none; } table.risk .rk-f input, table.risk .rk-f select { width:84px; max-width:none; min-width:0; } .rk-f .size-n { text-align:left; max-width:120px; }
+}
+@media (min-width: 1400px) { #riskRows .rk-fs { flex-wrap:nowrap; } } @media (min-width: 1600px) { #riskAll .rk-fs { flex-wrap:nowrap; } }
+@media (min-width: 768px) and (max-width: 1300px) { .rk-acc { overflow-x:auto; } }
+@media (min-width: 768px) and (max-width: 1599px) { table.risk th, table.risk td { padding-left:4px; padding-right:4px; } }
+table.risk input { -moz-appearance:textfield; appearance:textfield; } table.risk input::-webkit-inner-spin-button { -webkit-appearance:none; margin:0; }
+@media (min-width: 768px) and (max-width: 1300px) { table.risk td > input { width:70px; } table.risk select { width:160px; } .rk-fs { min-width:182px; } }
 
 html.tr body { visibility:hidden; }
