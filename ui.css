@@ -24,6 +24,8 @@ p { margin:8px 0; }
 
 .bar { position:sticky; top:0; z-index:10; background:rgba(15,17,21,.92); -webkit-backdrop-filter:saturate(1.4) blur(12px); backdrop-filter:saturate(1.4) blur(12px);
   border-bottom:1px solid var(--line); padding: max(6px, env(safe-area-inset-top)) calc(14px + var(--sr)) 10px calc(14px + var(--sl)); display:grid; gap:6px; }
+
+@media (hover: none) and (pointer: coarse) { .bar { background:var(--bg); -webkit-backdrop-filter:none; backdrop-filter:none; } }
 .bar-top { display:flex; align-items:center; gap:8px; flex-wrap:nowrap; min-width:0; }
 .bar-sub { font-size:13px; color:var(--mut); display:flex; flex-wrap:wrap; gap:4px 10px; }
 .bar-sub:empty { display:none; }
@@ -91,6 +93,8 @@ table.live td.none, .plat td.none { display:none; }
 .acts > div { display:flex; align-items:center; gap:8px; }
 .acts button:not(.tip-i), .acts div > span { flex:1 1 0; } #sRows .acts button:not(.tip-i) { flex:1 1 auto; padding-left:8px; padding-right:8px; white-space:nowrap; } #sRows .badge-env { white-space:nowrap; }
 .acts .tip-i { margin-left:0; }
+
+.acts > div:where(:has([data-act="be"]):has([data-act="close"])) { gap:5px; flex-wrap:wrap; } .acts :where(div:has([data-act="be"]):has([data-act="close"])) button:not(.tip-i) { flex:1 1 auto; padding-left:6px; padding-right:6px; }
 #liveMsg:empty, #otherMsg:empty, #nameMsg:empty { display:none; }
 .url { overflow-wrap:anywhere; min-width:0; }
 
@@ -158,7 +162,7 @@ table.stack td:first-child { color:var(--mut); }
   table.live td.d { display:table-cell; }
   table.live .m { display:none; }
   table.live td.none, .plat td.none { display:table-cell; }
-  .acts > div { justify-content:flex-end; } .acts button:not(.tip-i), .acts div > span, #sRows .acts button:not(.tip-i) { flex:none; } #sRows .acts button:not(.tip-i) { padding-left:14px; padding-right:14px; }
+  .acts > div { justify-content:flex-end; gap:8px; flex-wrap:nowrap; } .live .acts button:not(.tip-i) { padding-left:14px; padding-right:14px; } .acts button:not(.tip-i), .acts div > span, #sRows .acts button:not(.tip-i) { flex:none; } #sRows .acts button:not(.tip-i) { padding-left:14px; padding-right:14px; }
   table.live tr > td:last-child { border-bottom:1px solid var(--line); }
   table.cards td::before { content:none; }
   table.stack tr { display:table-row; padding:0; border:0; }
