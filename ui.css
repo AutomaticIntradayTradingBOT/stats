@@ -385,8 +385,15 @@ table.cards tr.dd-out { background:rgba(210,153,34,.2); border-color:var(--warn)
 .pr-ok { color:#7ee787; border-color:#3fb950; } .pr-warn { color:#e3b341; border-color:#9e6a03; }
 #prM { margin-top:12px; }
 
-table.risk td.rk-off, table.risk .never { display:none; }
-@media (min-width: 768px) { table.risk td.rk-off { display:table-cell; } table.risk td.rk-off > :not(.never) { visibility:hidden; } table.risk td.rk-off:has(.never) > select { display:none; } table.risk td.rk-off > .never { display:inline; } table.risk select { max-width:220px; } }
-table.risk select { width:216px; } @media (min-width: 768px) { table.risk select { width:100%; min-width:176px; } table.risk [data-rk="adds"] { min-width:72px; } }
+.rk-off { display:none; }
+
+table.risk td.rk-k::before { content:none; } table.risk td.rk-k { text-align:left; }
+.rk-f { display:flex; align-items:center; justify-content:space-between; gap:10px; padding:5px 0; } .rk-f.rk-off { display:none; }
+.rk-f { flex-wrap:wrap; row-gap:2px; } .rk-f > span:first-child { flex:1; } .rk-f .size-n { flex:0 0 100%; text-align:right; } .rk-f .set-v { flex:none; }
+table.risk .rk-f select { width:auto; min-width:72px; }
+@media (min-width: 768px) { table.risk .rk-f { padding:2px 0; font-size:13px; } table.risk .rk-f input { width:84px; } }
+table.risk select { width:226px; } @media (min-width: 768px) { table.risk select { width:100%; max-width:200px; min-width:186px; } table.risk .rk-f .size-n { text-align:left; } table.risk td > input::placeholder { font-size:12px; } table.risk td > input { padding-left:8px; padding-right:2px; } }
+@media (min-width: 768px) and (max-width: 1100px) { .rk-acc { overflow-x:auto; } }
+@media (min-width: 768px) and (max-width: 1300px) { table.risk th, table.risk td { padding-left:4px; padding-right:4px; } }
 
 html.tr body { visibility:hidden; }
