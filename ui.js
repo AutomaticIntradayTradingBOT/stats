@@ -127,10 +127,13 @@
     document.addEventListener('click', (e) => {
       const i = e.target.closest?.('.tip-i');
       if (i) { e.preventDefault(); e.stopPropagation(); return cur === i._tipFor && touch() ? hide() : show(i._tipFor); }
+      const k = e.target.closest?.('.tip-click'); // icona che si tocca o si clicca per leggere il testo
+      if (k) return cur === k && touch() ? hide() : show(k);
       const el = touch() ? e.target.closest?.('[data-tip]') : null;
       if (el && !interactive(el) && !e.target.closest('button, a, input, select, label')) return cur === el ? hide() : show(el);
       hide();
     }, true);
+    document.addEventListener('keydown', (e) => { if ((e.key === 'Enter' || e.key === ' ') && e.target.matches?.('.tip-click')) { e.preventDefault(); show(e.target); } });
     addEventListener('scroll', hide, { passive: true }); addEventListener('resize', hide);
   };
   if (document.body) start(); else document.addEventListener('DOMContentLoaded', start);
