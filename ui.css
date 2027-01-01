@@ -382,6 +382,7 @@ table.cards tr.dd-out { background:rgba(210,153,34,.2); border-color:var(--warn)
   .plat .name select[data-sz] { width:104px; padding-left:6px; padding-right:0; } .plat [data-szc] .kind-why { max-width:120px; } }
 .pr-ok { color:#7ee787; border-color:#3fb950; } .pr-warn { color:#e3b341; border-color:#9e6a03; }
 #prM { margin-top:12px; }
+.need { max-width:260px; text-align:left; } .need ul { margin:2px 0 0; padding-left:16px; display:grid; gap:4px; }
 .ps-r { margin-top:12px; } .ps-r input[type="number"], .ps-r input[type="date"] { width:160px; margin:4px 0; } .ps-r .kind-hint, .ps-r .ok { font-size:13px; } .ps-r .ps-no { display:inline-flex; align-items:center; }
 
 .rk-off { display:none; }
