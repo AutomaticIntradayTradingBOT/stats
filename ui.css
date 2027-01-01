@@ -340,7 +340,10 @@ table.cards.cols td.acts { display:block; }
 .lg-form label { min-height:0; }
 
 .gone { display:flex; flex-wrap:wrap; align-items:center; gap:8px 14px; margin-top:8px; }
-.gone[hidden] { display:none; }
+.gone[hidden], .new-acc[hidden] { display:none; }
+.new-a { border:1px solid #9e6a03; border-radius:8px; padding:12px; margin:12px 0; } .new-a .row { margin:8px 0 0; }
+
+tr:not(:has(input[data-n]:checked)) .w-bot { display:none; }
 .gone-a { display:inline-flex; align-items:center; gap:8px; }
 @media (min-width: 768px) { .plat .acts > div { justify-content:flex-start; } }
 
