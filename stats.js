@@ -14,7 +14,8 @@ const range = (k, e) => { if (k === e) return date(k); const a = date(k).split('
 const week = (k) => range(k, friday(k));
 const ny = (iso) => { if (!iso) return '-'; const { g, z, h } = nyFmt(iso); return `${date(`${g('year')}-${g('month')}-${g('day')}`)} ${h}:${g('minute')} ${z}`; };
 const sum = (xs, k) => Math.round(xs.reduce((s, x) => s + (x[k] ?? 0), 0) * 100) / 100;
-let D = null, H = null, raw = '';
+let D = null, H = null, hist = null, raw = '', seq = 0;
+const X = window.statsX; // aggiunte della pagina sul Mac (public/stats-local.js): online non c'è
 const tag = (a, b = a) => { const from = $('fFrom').value > a ? $('fFrom').value : a; return !H || from > H.to ? '' : ` <span class="bt">${b <= H.to ? T`Backtest` : T`in parte Backtest`}</span>`; };
 const LONG = { weeks: 26, days: 60, tTrades: 100 }, opened = new Set();
 const fill = (id, rows, end, none) => {
@@ -41,7 +42,7 @@ function render() {
   const bare = !trades.length && D.trades.length > 0;
   $('tKpis').hidden = bare; $('noTrades').hidden = !bare;
   $('noTrades').textContent = from === monthStart() && !to ? T`${date(from.slice(0, 7))}: ancora nessun trade. Per vedere i mesi precedenti premi Tutto.` : T`Nessun trade nel periodo scelto. Cambia le date in alto.`;
-  const row = (g, name = date, mark = tag(g.key)) => `<tr><td>${esc(name(g.key))}${mark}</td><td class="n">${g.trades}</td><td class="n">${usd(g.pnl)}</td><td class="n">${g.fees ? usd(-g.fees) : '-'}</td><td class="n">${g.wins} / ${g.trades}</td></tr>`;
+  const row = (g, name = date, mark = tag(g.key)) => `<tr><td>${esc(name(g.key))}${mark}${name === date ? X?.day(g.key) ?? '' : ''}</td><td class="n">${g.trades}</td><td class="n">${usd(g.pnl)}</td><td class="n">${g.fees ? usd(-g.fees) : '-'}</td><td class="n">${g.wins} / ${g.trades}</td></tr>`;
   const tot = (gs) => gs.length ? `<tr class="tot"><td><b>${T`Totale`}</b></td><td class="n"><b>${sum(gs, 'trades')}</b></td><td class="n"><b>${usd(sum(gs, 'pnl'))}</b></td><td class="n"><b>${usd(-sum(gs, 'fees'))}</b></td><td class="n"><b>${sum(gs, 'wins')} / ${sum(gs, 'trades')}</b></td></tr>` : '';
   const none = `<tr><td class="mut" colspan="5">${T`nessun trade`}</td></tr>`;
   const byKey = new Map(s.byDay.map((g) => [g.key, g]));
@@ -54,18 +55,20 @@ function render() {
   fill('weeks', s.byWeek.slice().reverse().map((g) => row(g, cut, tag(g.key, friday(g.key)))), tot(s.byWeek), none);
   $('months').innerHTML = (s.byMonth.slice().reverse().map((g) => row(g, date, tag(`${g.key}-01`, `${g.key}-31`))).join('') + tot(s.byMonth)) || none;
   const sg = (x) => x == null ? '-' : `<span class="${x > 0 ? 'pos' : x < 0 ? 'neg' : ''}">${x > 0 ? '+' : ''}${num(x)}</span>`;
-  fill('tTrades', trades.slice().reverse().map((t) => `<tr><td>${ny(t.openedAt)}${tag(t.day)}</td><td>${ny(t.closedAt)}</td><td>${esc(t.side)}</td><td>${esc(t.contract)}</td><td class="n">${t.micro}${t.adds ? ` <span class="sub mut">${T`(${t.adds} agg.)`}</span>` : ''}</td><td class="n">${num(t.entry)}</td><td class="n">${num(t.exit)}</td><td>${esc(window.uiS?.(t.reason) ?? t.reason)}</td><td class="n">${sg(t.points)}</td><td class="n">${sg(t.r)}</td><td class="n">${usd(t.pnl)}</td></tr>`), '', `<tr><td class="mut" colspan="11">${T`nessun trade`}</td></tr>`);
+  fill('tTrades', trades.slice().reverse().map((t) => `<tr><td>${ny(t.openedAt)}${tag(t.day)}${X?.mark(t) ?? ''}</td><td>${ny(t.closedAt)}</td><td>${esc(t.side)}</td><td>${esc(t.contract)}</td><td class="n">${t.micro}${t.adds ? ` <span class="sub mut">${T`(${t.adds} agg.)`}</span>` : ''}</td><td class="n">${num(t.entry)}</td><td class="n">${num(t.exit)}</td><td>${esc(window.uiS?.(t.reason) ?? t.reason)}</td><td class="n">${sg(t.points)}</td><td class="n">${sg(t.r)}</td><td class="n">${usd(t.pnl)}</td></tr>`), '', `<tr><td class="mut" colspan="11">${T`nessun trade`}</td></tr>`);
+  X?.after({ D, H, s, trades, sessions, from, to });
 }
 let live = null;
 async function load() {
-  const old = H ? null : fetch('backtest.json', { cache: 'no-cache' }).then((r) => (r.ok ? r.json() : null)).catch(() => null);
+  const me = ++seq, own = X?.load; // own: sul Mac si guardano altri dati al posto di questi
+  const old = hist || own ? null : fetch('backtest.json', { cache: 'no-cache' }).then((r) => (r.ok ? r.json() : null)).catch(() => null);
   try {
-    const r = await fetch('stats.json', { cache: 'no-store' });
-    live = await r.json();
-    H ??= await old;
-  } catch { $('updated').textContent = T`dati non disponibili`; return; }
+    const got = own ? await own() : await (await fetch('stats.json', { cache: 'no-store' })).json(), past = await old;
+    if (me !== seq) return; // nel frattempo è partita un'altra lettura
+    live = got; hist ??= past; H = own ? null : hist;
+  } catch { if (me === seq) $('updated').textContent = T`dati non disponibili`; return; }
   $('updated').textContent = T`aggiornato ${ny(live.generatedAt)}`;
-  const sig = JSON.stringify([!!H, live.today, live.days, live.trades]);
+  const sig = JSON.stringify([!!H, live.today, live.days, live.trades, live.extra]);
   if (sig === raw) return; // niente di nuovo: con migliaia di trade la pagina non si ridisegna ogni minuto
   raw = sig; D = withHistory(live, H);
   const last = D.today > monthStart() ? D.today : monthStart(); // dati fermi al mese prima: il primo del mese resta una data valida
@@ -93,5 +96,6 @@ for (const id of ['fFrom', 'fTo']) {
   el.onblur = () => box.classList.remove('typing');
   el.onchange = changed;
 }
+if (X) X.reload = () => { raw = ''; D = null; opened.clear(); return load(); };
 changed();
 load(); setInterval(load, 60000);
